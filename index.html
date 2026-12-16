@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management System | Project</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080e1c;
+    --surface: #101a2d;
+    --surface2: #14223a;
+    --blue: #5595ff;
+    --cyan: #55d5e9;
+    --white: #f4f7ff;
+    --muted: #a2afc5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,14,28,0.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+nav {
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-btn {
+    padding: 11px 20px;
+    border: 1px solid var(--blue);
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 85% 35%, #2463bd30, transparent 35%),
+    radial-gradient(circle at 10% 90%, #1d64a820, transparent 30%);
+}
+
+.hero-content {
+    max-width: 760px;
+    padding: 100px 0;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 15px;
+    border: 1px solid #5595ff55;
+    background: #5595ff12;
+    color: var(--cyan);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    padding: 14px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #3479e9;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid #ffffff30;
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    margin-top: -45px;
+    position: relative;
+}
+
+.stat-card {
+    padding: 25px;
+    border: 1px solid #ffffff12;
+    background: var(--surface);
+    border-radius: 13px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: var(--blue);
+    font-size: 28px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 100px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title small {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700;
+    font-size: 11px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    margin: 10px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FEATURES */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.feature {
+    background: var(--surface);
+    border: 1px solid #ffffff10;
+    border-radius: 14px;
+    padding: 30px;
+    transition: .3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    border-color: #5595ff80;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #5595ff18;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.feature h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #0d1729;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 36px;
+    line-height: 1.3;
+    margin: 15px 0 20px;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-list {
+    margin-top: 25px;
+    list-style: none;
+}
+
+.about-list li {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.about-list li::before {
+    content: "✓";
+    color: var(--cyan);
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+.about-box {
+    background: var(--surface);
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+    padding: 35px;
+}
+
+.about-box h3 {
+    margin-bottom: 20px;
+}
+
+.tech-item {
+    padding: 15px;
+    background: var(--surface2);
+    border-radius: 9px;
+    margin: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.tech-item span:last-child {
+    color: var(--cyan);
+}
+
+/* SCREENSHOTS */
+
+.screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.shot {
+    background: var(--surface);
+    border: 1px solid #ffffff12;
+    padding: 12px;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.shot img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: var(--surface2);
+    transition: .4s;
+}
+
+.shot:hover img {
+    transform: scale(1.025);
+}
+
+.shot h3 {
+    font-size: 15px;
+    padding: 15px 8px 5px;
+}
+
+/* TEAM */
+
+.team {
+    background: #0d1729;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+}
+
+.member {
+    padding: 25px 12px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid #ffffff12;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.member:hover {
+    border-color: var(--blue);
+    transform: translateY(-5px);
+}
+
+.member-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #5595ff20;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    margin: 0 auto 15px;
+}
+
+.member h3 {
+    font-size: 13px;
+}
+
+.member p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 0;
+    border-top: 1px solid #ffffff12;
+    text-align: center;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .features-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .about-grid {
+        gap: 30px;
+    }
+}
+
+@media(max-width: 650px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero-content {
+        padding: 85px 0;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        margin-top: 25px;
+    }
+
+    .features-grid,
+    .screenshot-grid,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .section-title h2 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">EMS<span>.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#team">Team</a></li>
+            </ul>
+
+            <a href="#screenshots" class="nav-btn">Explore Project ↗</a>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="tag">UNIVERSITY GROUP PROJECT · 2026</div>
+
+            <h1>
+                Employee Management
+                <span>System.</span>
+            </h1>
+
+            <p>
+                A Windows desktop application designed to simplify
+                employee administration, department management,
+                attendance tracking and salary records through
+                an organized and user-friendly interface.
+            </p>
+
+            <div class="buttons">
+                <a href="#features" class="btn btn-primary">
+                    Explore Features →
+                </a>
+
+                <a href="#about" class="btn btn-outline">
+                    About Project
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+
+<div class="container">
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>06+</h2>
+            <p>Core Modules</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>05</h2>
+            <p>Team Members</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>C#</h2>
+            <p>Primary Programming Language</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- FEATURES -->
+
+<section id="features">
+    <div class="container">
+
+        <div class="section-title">
+            <small>WHAT IT OFFERS</small>
+            <h2>Application Features</h2>
+            <p>Everything needed to manage essential employee information.</p>
+        </div>
+
+        <div class="features-grid">
+
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Login System</h3>
+                <p>A login interface that provides an entry point to the application.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <h3>Employee Management</h3>
+                <p>Add, view, update and delete employee records with input validation.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🏢</div>
+                <h3>Department Management</h3>
+                <p>Create, edit, delete and manage department information.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📅</div>
+                <h3>Attendance Tracking</h3>
+                <p>Record and view employee attendance information.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Salary Management</h3>
+                <p>Record and view employee salary details in an organized way.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Reports & About</h3>
+                <p>Access the reports section and application information.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="container">
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <div class="tag">ABOUT THE PROJECT</div>
+
+                <h2>Building a smarter way to manage employees.</h2>
+
+                <p>
+                    The Employee Management System is a university
+                    group project developed at the University of
+                    Vavuniya.
+                </p>
+
+                <p>
+                    The application focuses on simplifying routine
+                    employee management tasks by bringing employee
+                    records, departments, attendance and salary
+                    information into one desktop application.
+                </p>
+
+                <ul class="about-list">
+                    <li>Windows-based desktop application</li>
+                    <li>Database connectivity using ADO.NET</li>
+                    <li>SQL Server LocalDB integration</li>
+                    <li>CRUD operations and input validation</li>
+                </ul>
+            </div>
+
+            <div class="about-box">
+                <h3>Technology Stack</h3>
+
+                <div class="tech-item">
+                    <span>Programming Language</span>
+                    <span>C#</span>
+                </div>
+
+                <div class="tech-item">
+                    <span>Framework</span>
+                    <span>.NET 4.8</span>
+                </div>
+
+                <div class="tech-item">
+                    <span>UI Technology</span>
+                    <span>Windows Forms</span>
+                </div>
+
+                <div class="tech-item">
+                    <span>Database</span>
+                    <span>SQL Server LocalDB</span>
+                </div>
+
+                <div class="tech-item">
+                    <span>Database Access</span>
+                    <span>ADO.NET</span>
+                </div>
+
+                <div class="tech-item">
+                    <span>Development Tool</span>
+                    <span>Visual Studio</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SCREENSHOTS -->
+
+<section id="screenshots">
+    <div class="container">
+
+        <div class="section-title">
+            <small>PROJECT PREVIEW</small>
+            <h2>Application Screenshots</h2>
+            <p>A closer look at the application's user interface.</p>
+        </div>
+
+        <div class="screenshot-grid">
+
+            <div class="shot">
+                <img src="add-employee" alt="Login Screen">
+                <h3>01. Login Screen</h3>
+            </div>
+
+            <div class="shot">
+                <img src="docs/screenshots/dashboard.png" alt="Dashboard">
+                <h3>02. Main Dashboard</h3>
+            </div>
+
+            <div class="shot">
+                <img src="docs/screenshots/add-employee.png" alt="Add Employee">
+                <h3>03. Employee Management</h3>
+            </div>
+
+            <div class="shot">
+                <img src="docs/screenshots/department.png" alt="Department">
+                <h3>04. Department Management</h3>
+            </div>
+
+            <div class="shot">
+                <img src="docs/screenshots/attendance.png" alt="Attendance">
+                <h3>05. Attendance Management</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- TEAM -->
+
+<section class="team" id="team">
+    <div class="container">
+
+        <div class="section-title">
+            <small>THE PEOPLE BEHIND IT</small>
+            <h2>Meet Our Team</h2>
+            <p>Developed collaboratively as a university group project.</p>
+        </div>
+
+        <div class="team-grid">
+
+            <div class="member">
+                <div class="member-icon">SC</div>
+                <h3>Shashidu Chanuka</h3>
+                <p>Team Member</p>
+            </div>
+
+            <div class="member">
+                <div class="member-icon">HA</div>
+                <h3>Himash Anjana</h3>
+                <p>Team Member</p>
+            </div>
+
+            <div class="member">
+                <div class="member-icon">HS</div>
+                <h3>Hansaka Shashintha</h3>
+                <p>Team Member</p>
+            </div>
+
+            <div class="member">
+                <div class="member-icon">PM</div>
+                <h3>Pulasthi Mihiran</h3>
+                <p>Team Member</p>
+            </div>
+
+            <div class="member">
+                <div class="member-icon">MD</div>
+                <h3>Menura Deshan</h3>
+                <p>Team Member</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+        <p>
+            © 2026 Employee Management System.
+            Developed as a group project at
+            <span>University of Vavuniya.</span>
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
